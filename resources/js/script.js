@@ -25,9 +25,10 @@ const updateProjectProgress = (startDateStr, endDateStr, barId, textId) => {
 };
 
 const runAllProgress = () => {
-    updateProjectProgress('2026-05-01T00:00:00', '2026-06-01T00:00:00', 'progressBar2', 'progressText2');
-    updateProjectProgress('2026-06-01T00:00:00', '2026-07-01T00:00:00', 'progressBar3', 'progressText3');
-    updateProjectProgress('2026-07-01T00:00:00', '2026-08-01T00:00:00', 'progressBar4', 'progressText4');
+    // Proyecto 1: Finalización en diciembre de 2026
+    updateProjectProgress('2026-12-01T00:00:00', '2026-12-31T00:00:00', 'progressBar1', 'progressText1');
+    // Proyecto 2: Finalización en enero de 2027
+    updateProjectProgress('2027-01-01T00:00:00', '2027-01-31T00:00:00', 'progressBar2', 'progressText2');
 };
 
 setInterval(runAllProgress, 1000);

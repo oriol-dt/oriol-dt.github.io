@@ -61,13 +61,14 @@ function renderSection(sectionId) {
     } else if (sectionId === 'proyectos') {
         html = cvData.proyectos.map(pro => {
             let linksHtml = '';
+            const ghLink = pro.link_gh;
 
-            // Si tiene link_pub o link_gh, renderizamos esos botones específicos
-            if (pro.link_pub || pro.link_gh) {
+            // Si tiene link_pub o link_gh / link_github, renderizamos esos botones específicos
+            if (pro.link_pub || ghLink) {
                 linksHtml = `
                     <div class="project-links">
                         ${pro.link_pub ? `<a href="${pro.link_pub}" target="_blank" class="btn-link">Ver Demo</a>` : ''}
-                        ${pro.link_gh ? `<a href="${pro.link_gh}" target="_blank" class="btn-link gh-link">GitHub</a>` : ''}
+                        ${ghLink ? `<a href="${ghLink}" target="_blank" class="btn-link gh-link">GitHub</a>` : ''}
                     </div>
                 `;
             }
@@ -81,11 +82,11 @@ function renderSection(sectionId) {
             }
 
             return `
-                <div class="card project-card" style="margin-bottom: 20px; text-align: left; padding: 15px; border: 1px solid var(--border-color); border-radius: 8px;">
+                <div class="card project-card">
                     <h3>${pro.titulo}</h3>
                     <p>${pro.descripcion}</p>
-                    <div class="tech-stack" style="display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0;">
-                        ${pro.tecnologias.map(tech => `<span class="tag" style="background: var(--bg-color); padding: 3px 8px; border-radius: 4px; font-size: 0.8rem;">${tech}</span>`).join('')}
+                    <div class="tech-stack">
+                        ${pro.tecnologias.map(tech => `<span class="tag">${tech}</span>`).join('')}
                     </div>
                     ${linksHtml}
                 </div>
@@ -95,7 +96,7 @@ function renderSection(sectionId) {
         html = `
             <div class="welcome-section" style="text-align: left;">
                 <div class="description-text">
-                    <p>Técnico en sistemas con base en administración de infraestructuras (Windows/Linux) y servicios de red, evolucionando hacia el desarrollo Full Stack. Enfocado en la resolución de problemas técnicos complejos con alta capacidad de aprendizaje autónomo y proactividad.</p>
+                    <p>Técnico en sistemas con base en administración de infraestructuras (Windows/Linux) y servicios de red, evolucionando hacia el desarrollo web Full Stack. Enfocado en la resolución de problemas técnicos complejos con alta capacidad de aprendizaje autónomo y proactividad.</p>
                 </div>
                 <div class="info-grid" style="margin-top: 20px;">
                     <div class="info-item" style="margin-bottom: 15px;">
