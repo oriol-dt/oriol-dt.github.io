@@ -60,51 +60,53 @@ function renderSection(sectionId) {
         `).join('');
     } else if (sectionId === 'proyectos') {
         html = cvData.proyectos.map(pro => {
+            const techs = (pro.tecnologias || []).filter(t => t && t.trim() !== '');
+            const hasDemo = pro.link_pub && pro.link_pub.trim() !== '' && pro.link_pub !== '#';
+            const hasGh = pro.link_gh && pro.link_gh.trim() !== '' && pro.link_gh !== '#';
+            const hasGeneric = pro.link && pro.link.trim() !== '' && pro.link !== '#';
+
             let linksHtml = '';
-            const ghLink = pro.link_gh;
-
-            // Si tiene link_pub o link_gh / link_github, renderizamos esos botones específicos
-            if (pro.link_pub || ghLink) {
+            if (hasDemo || hasGh) {
                 linksHtml = `
-                    <div class="project-links">
-                        ${pro.link_pub ? `<a href="${pro.link_pub}" target="_blank" class="btn-link">Ver Demo</a>` : ''}
-                        ${ghLink ? `<a href="${ghLink}" target="_blank" class="btn-link gh-link">GitHub</a>` : ''}
-                    </div>
-                `;
-            }
-            // Si no tiene esos, pero sí un "link" genérico antiguo
-            else if (pro.link) {
-                linksHtml = `
-                    <div class="project-links">
-                        <a href="${pro.link}" target="_blank" class="btn-link">Ver proyecto</a>
-                    </div>
-                `;
-            }
-
-            return `
-                <div class="card project-card">
-                    <h3>${pro.titulo}</h3>
-                    <p>${pro.descripcion}</p>
-                    <div class="tech-stack">
-                        ${pro.tecnologias.map(tech => `<span class="tag">${tech}</span>`).join('')}
-                    </div>
-                    ${linksHtml}
+                <div class="project-links">
+                    ${hasDemo ? `<a href="${pro.link_pub}" target="_blank" rel="noopener noreferrer" class="btn-link">Ver Demo</a>` : ''}
+                    ${hasGh ? `<a href="${pro.link_gh}" target="_blank" rel="noopener noreferrer" class="btn-link gh-link">GitHub</a>` : ''}
                 </div>
             `;
+            } else if (hasGeneric) {
+                linksHtml = `
+                <div class="project-links">
+                    <a href="${pro.link}" target="_blank" rel="noopener noreferrer" class="btn-link">Ver proyecto</a>
+                </div>
+            `;
+            }
+
+            const techHtml = techs.length > 0
+                ? `<div class="tech-stack">${techs.map(tech => `<span class="tag">${tech}</span>`).join('')}</div>`
+                : '';
+
+            return `
+            <div class="card project-card">
+                <h3>${pro.titulo}</h3>
+                <p>${pro.descripcion}</p>
+                ${techHtml}
+                ${linksHtml}
+            </div>
+        `;
         }).join('');
     } else {
         html = `
             <div class="welcome-section" style="text-align: left;">
                 <div class="description-text">
-                    <p>Técnico en sistemas con base en administración de infraestructuras (Windows/Linux) y servicios de red, evolucionando hacia el desarrollo web Full Stack. Enfocado en la resolución de problemas técnicos complejos con alta capacidad de aprendizaje autónomo y proactividad.</p>
+                    <p>Técnico en sistemas con base en administración de infraestructuras (Windows/Linux y servicios de red), en formación continua en Ingeniería Informática. Enfocado en la resolución de incidencias técnicas, soporte y automatización con autonomía.</p>
                 </div>
                 <div class="info-grid" style="margin-top: 20px;">
                     <div class="info-item" style="margin-bottom: 15px;">
                         <h4>Habilidades IT</h4>
                         <ul class="skills-list">
                             <li><strong>Sistemas:</strong> Active Directory, DNS, DHCP, Nginx, Apache, IIS, MySQL.</li>
-                            <li><strong>Programación:</strong> Python, PHP, HTML/CSS, JavaScript, TypeScript, SQL.</li>
-                            <li>
+                            <li><strong>Programación:</strong> HTML/CSS, JavaScript, SQL, Bash, Batch (.bat).</li>
+                            <!--<li>
                                 <strong>Frameworks:</strong>
                                 <div class="frameworks-category">
                                     <span class="framework-group-title">Frontend:</span>
@@ -119,14 +121,14 @@ function renderSection(sectionId) {
                                         <span class="tag">Express</span>
                                     </div>
                                 </div>
-                            </li>
+                            </li>-->
                         </ul>
                     </div>
                     <div class="info-item">
                         <h4>Idiomas</h4>
                         <ul>
-                            <li>Español y Catalán (Nativo)</li>
-                            <li>Inglés <a href="${cvData.info.link_doc}" target="_blank" class="inline-link">(Intermedio)</a></li>
+                            <li>Español y catalán (nativo)</li>
+                            <li>Inglés <a href="${cvData.info.link_doc}" target="_blank" rel="noopener noreferrer" class="inline-link">(intermedio)</a></li>
                         </ul>
                     </div>
                 </div>

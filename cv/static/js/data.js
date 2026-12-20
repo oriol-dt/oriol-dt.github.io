@@ -1,7 +1,7 @@
 export const cvData = {
     info: {
         nombre: "Oriol Dueñas Triguero",
-        rol: "Técnico de Sistemas y Soporte / Full-Stack Developer",
+        rol: "Soporte IT y Sistemas · Estudiante de Ingeniería Informática",
         ubicacion: "Lleida, España",
         nacimiento: "2002-03-25",
         email: "oriolduenas.dev@gmail.com",
@@ -52,17 +52,17 @@ export const cvData = {
     proyectos: [
         {
             titulo: "Primer proyecto",
-            descripcion: "A espera de iniciar desarrollo en diciembre de 2026.",
-            tecnologias: [""],
-            link_pub: "#",
-            link_gh: "#",
+            descripcion: "A espera de iniciar desarrollo en enero de 2027.",
+            tecnologias: [],
+            link_pub: "",
+            link_gh: "",
         },
         {
             titulo: "Segundo proyecto",
-            descripcion: "A espera de iniciar desarrollo en 2027.",
-            tecnologias: [""],
-            link_pub: "#",
-            link_gh: "#",
+            descripcion: "A espera de iniciar desarrollo en febrero de 2027.",
+            tecnologias: [],
+            link_pub: "",
+            link_gh: "",
         }
     ]
 };
