@@ -1,14 +1,18 @@
 :root {
-    --bg-color: #f4f4f9;
-    --card-bg: #ffffff;
-    --text-main: #333333;
-    --text-muted: #666666;
-    --accent-color: #007bff;
-    --accent-hover: #0056b3;
-    --border-color: #eeeeee;
+    --bg-color: #0f1115;
+    --card-bg: #161920;
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --accent-color: #2563eb;
+    --accent-hover: #1d4ed8;
+    --border-color: #262b36;
 }
 
 /* Base y Estructura Principal */
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: system-ui, -apple-system, sans-serif;
     background-color: var(--bg-color);
@@ -25,9 +29,10 @@ body {
     background: var(--card-bg);
     padding: 2.5rem;
     border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     width: 100%;
-    max-width: 500px;
+    max-width: 560px;
     text-align: center;
 }
 
@@ -46,7 +51,8 @@ header {
 .social-links img {
     width: 32px;
     height: 32px;
-    transition: transform 0.2s;
+    object-fit: contain;
+    transition: transform 0.2s ease;
 }
 
 .social-links img:hover {
@@ -60,26 +66,28 @@ h1 {
 
 .subtitle {
     color: var(--text-muted);
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     line-height: 1.5;
+    margin: 0;
 }
 
 /* Elementos Comunes y Botón Principal */
 h2 {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     margin-top: 30px;
+    margin-bottom: 0;
 }
 
 .btn-primary {
     display: inline-block;
     background-color: var(--accent-color);
-    color: white;
+    color: #ffffff;
     padding: 12px 24px;
     border-radius: 6px;
     text-decoration: none;
     font-weight: 600;
     margin: 20px 0;
-    transition: background 0.2s;
+    transition: background-color 0.2s ease;
 }
 
 .btn-primary:hover {
@@ -97,11 +105,12 @@ h2 {
 .project-list {
     list-style: none;
     padding: 0;
-    margin-top: 20px;
+    margin: 20px 0 0;
 }
 
 .project-list li {
     padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     display: flex;
@@ -114,60 +123,22 @@ h2 {
     display: flex;
     align-items: center;
     width: 100%;
-    gap: 15px;
+    gap: 12px 15px;
     flex-wrap: wrap;
 }
 
 .project-title {
     min-width: 0;
-    font-weight: 500;
+    font-weight: 600;
     flex: 1 1 auto;
     text-align: left;
     color: var(--text-main);
 }
 
-.btn-small {
-    font-size: 0.85rem;
-    color: var(--accent-color);
-    text-decoration: none;
-    font-weight: bold;
-}
-
-/* Contenedor de enlaces de proyectos */
-.project-links {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
-    flex-wrap: wrap;
-}
-
-.btn-link {
-    font-size: 0.85rem;
-    background-color: var(--accent-color);
-    color: white;
-    padding: 8px 14px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: background 0.2s;
-}
-
-.btn-link:hover {
-    background-color: var(--accent-hover);
-}
-
-.gh-link {
-    background-color: #333;
-}
-
-.gh-link:hover {
-    background-color: #000;
-}
-
 /* Barras de Progreso */
 .progress-container {
     flex-grow: 1;
-    background-color: #222;
+    background-color: #222631;
     border-radius: 10px;
     height: 10px;
     overflow: hidden;
@@ -189,39 +160,55 @@ h2 {
     text-align: right;
 }
 
-.skills-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.skills-list > li {
-    margin-bottom: 12px;
-}
-
-.frameworks-category {
-    margin-top: 6px;
-    padding-left: 10px;
-    border-left: 2px solid var(--accent-color);
-}
-
-.framework-group-title {
-    font-size: 0.9rem;
-    color: var(--text-muted);
+/* Estados de texto */
+.progress-text.status-completed {
+    color: #22c55e;
     font-weight: 600;
 }
 
-.tag {
-    background: var(--bg-color);
-    color: var(--text-main);
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    border: 1px solid var(--border-color);
-    font-weight: 500;
+.progress-text.status-delayed {
+    color: #ef4444;
+    font-weight: 600;
 }
 
+/* Variante en pastilla oscura (si quieres probar el contraste en bloque) */
+.progress-text.status-completed--dark {
+    background-color: #22c55e;
+    color: #090d16;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+}
 
+/* Contenedor del botón */
+.project-action {
+    flex-basis: 100%;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 2px;
+}
+
+.project-action:empty {
+    display: none;
+}
+
+.btn-project {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-project:hover {
+    background-color: var(--accent-hover);
+}
 
 /* Adaptación para Dispositivos Móviles */
 @media (max-width: 480px) {
@@ -237,7 +224,6 @@ h2 {
     }
 
     .project-info {
-        display: flex;
         flex-direction: column;
         align-items: center;
         width: 100%;
@@ -250,41 +236,6 @@ h2 {
         margin-bottom: 4px;
     }
 
-    .btn-small {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        height: 40px;
-        padding: 0;
-        background: var(--bg-color);
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
-        box-sizing: border-box;
-    }
-
-    /* Ajuste para los botones de proyectos en móvil (Demo y GitHub en columna o ancho completo) */
-    .project-links {
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .btn-link {
-        width: 100%;
-        text-align: center;
-        box-sizing: border-box;
-    }
-
-    /* Adaptación de la sección de Habilidades y Frameworks para móvil */
-    .welcome-section {
-        text-align: left;
-    }
-
-    .frameworks-category {
-        padding-left: 8px;
-        margin-left: 0;
-    }
-
     .progress-container {
         width: 100%;
         height: 10px;
@@ -293,6 +244,15 @@ h2 {
 
     .progress-text {
         text-align: center;
+        width: 100%;
+    }
+
+    .project-action {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-project {
         width: 100%;
     }
 }
