@@ -51,18 +51,11 @@ export const cvData = {
     ],
     proyectos: [
         {
-            titulo: "Primer proyecto",
+            titulo: "Proyecto (WIP)",
             descripcion: "A espera de iniciar desarrollo en enero de 2027.",
             tecnologias: [],
             link_pub: "",
             link_gh: "",
         },
-        {
-            titulo: "Segundo proyecto",
-            descripcion: "A espera de iniciar desarrollo en febrero de 2027.",
-            tecnologias: [],
-            link_pub: "",
-            link_gh: "",
-        }
     ]
 };

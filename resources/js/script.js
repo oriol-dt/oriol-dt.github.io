@@ -99,23 +99,14 @@ const updateProjectProgress = ({
 };
 
 const runAllProgress = () => {
-    // Proyecto 1: Finalización en enero de 2027
+    // Proyecto: Febrero - Abril 2027
     updateProjectProgress({
         id: 1,
-        name: 'NexusOps (MERN)',
-        url: '#',
-        isCompleted: false,
-        startDateStr: '2027-01-01T00:00:00',
-        endDateStr: '2027-01-31T00:00:00'
-    });
-    // Proyecto 2: Finalización en febrero de 2027
-    updateProjectProgress({
-        id: 2,
-        name: 'NexusOps (Java)',
+        name: '',
         url: '#',
         isCompleted: false,
         startDateStr: '2027-02-01T00:00:00',
-        endDateStr: '2027-02-28T00:00:00'
+        endDateStr: '2027-04-31T00:00:00'
     });
 };
 
