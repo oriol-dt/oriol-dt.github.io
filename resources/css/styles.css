@@ -61,6 +61,10 @@ header {
     transform: scale(1.1);
 }
 
+.social-links img[alt="GitHub"] {
+    filter: invert(1) brightness(0.92);
+}
+
 h1 {
     font-size: 1.75rem;
     margin: 10px 0;
