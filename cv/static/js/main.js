@@ -58,7 +58,7 @@ function renderSection(sectionId) {
                 <p>${edu.nivel} - <strong>${edu.estado}</strong></p>
             </div>
         `).join('');
-    } else if (sectionId === 'proyectos') {
+    } /*else if (sectionId === 'proyectos') {
         html = cvData.proyectos.map(pro => {
             const techs = (pro.tecnologias || []).filter(t => t && t.trim() !== '');
             const hasDemo = pro.link_pub && pro.link_pub.trim() !== '' && pro.link_pub !== '#';
@@ -94,7 +94,7 @@ function renderSection(sectionId) {
             </div>
         `;
         }).join('');
-    } else {
+    } */else {
         html = `
             <div class="welcome-section" style="text-align: left;">
                 <div class="description-text">
